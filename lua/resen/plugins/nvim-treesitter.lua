@@ -1,12 +1,12 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
-	event = { "BufReadPre", "BufNewFile" },
+	lazy = false,
 	build = ":TSUpdate",
 	dependencies = {
 		"nvim-treesitter/nvim-treesitter-context",
 		"nvim-treesitter/nvim-treesitter-textobjects",
 	},
-	config = {
+	opts = {
 		modules = {},
 		-- A list of parser names, or "all"
 		ensure_installed = {
