@@ -43,7 +43,7 @@ return {
 				},
 				{
 					"diff",
-					symbols = { added = " ", modified = " ", removed = " " },
+					symbols = { added = "+ ", modified = "~ ", removed = "- " },
 				},
 			},
 			lualine_c = { "filename" },
