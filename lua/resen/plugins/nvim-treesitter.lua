@@ -11,6 +11,8 @@ return {
 		-- A list of parser names, or "all"
 		ensure_installed = {
 			"vim",
+			"bash",
+			"zsh",
 			"vimdoc",
 			"html",
 			"css",
@@ -88,4 +90,14 @@ return {
 			enable = true,
 		},
 	},
+	config = function(_, opts)
+		require("nvim-treesitter").setup(opts)
+
+		vim.api.nvim_create_autocmd("FileType", {
+			group = vim.api.nvim_create_augroup("resen_treesitter_start", { clear = true }),
+			callback = function(args)
+				pcall(vim.treesitter.start, args.buf)
+			end,
+		})
+	end,
 }
